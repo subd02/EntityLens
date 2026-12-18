@@ -19,7 +19,7 @@ export function mergeRows(rows) {
     unique.push(row)
   }
   if (unique.length > formats.batchLimit) {
-    throw new RangeError('This would give you '+unique.length+' unique IDs. The limit is 100. No IDs were added.')
+    throw new RangeError('This would give you '+unique.length+' unique IDs. The limit is '+formats.batchLimit+'. No IDs were added.')
   }
   return { unique, duplicates }
 }

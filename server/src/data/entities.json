@@ -321,5 +321,22 @@
     "sourceUrl": "https://www.zaubacorp.com/TATA-ELXSI-LIMITED-L85110KA1989PLC009968",
     "sourceAsOf": null,
     "retrievedOn": "2026-12-18"
+  },
+  {
+    "identifier": "L17110MH1973PLC019786",
+    "entityType": "Company",
+    "name": "RELIANCE INDUSTRIES LIMITED",
+    "registrationDate": "1973-05-08",
+    "registeredOffice": "3rd Floor, Maker Chamber IV, 222 Nariman Point, Mumbai, Maharashtra, India - 400021",
+    "registrar": "Mumbai",
+    "status": "Active",
+    "authorizedCapitalInr": 500000000000,
+    "paidUpCapitalInr": 135325387220,
+    "contributionInr": null,
+    "businessActivity": "Energy, petrochemicals, retail and digital services",
+    "activitySource": "https://www.ril.com/sites/default/files/reports/BRSR202526.pdf",
+    "sourceUrl": "https://www.zaubacorp.com/RELIANCE-INDUSTRIES-LIMITED-L17110MH1973PLC019786",
+    "sourceAsOf": "2026-07-13",
+    "retrievedOn": "2026-12-19"
   }
 ]

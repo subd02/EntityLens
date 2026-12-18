@@ -6,7 +6,7 @@ export const normalize = input => {
   return /^[A-Z]{3}\d{4}$/.test(code) ? code.slice(0,3)+'-'+code.slice(3) : code
 }
 
-function company(code, fail) {
+function company(code, fail, warnings) {
   const fields = {}
   let offset = 0
   for (const [key, width, pattern] of formats.cinSegments) {
@@ -25,8 +25,9 @@ function company(code, fail) {
       continue
     }
     if (key === 'industry') {
-      fields.industries = lookupIndustry(value).filter(row => row.level === 'subclass')
-      if (!fields.industries.length) fail(key, 'Industry '+value+' is absent from the EntityLens dataset.')
+      fields.industries = lookupIndustry(value)
+      if (!fields.industries.length) warnings.push('Industry '+value+' has no description in the reference tables.')
+      else if (fields.industries[0].level === 'class') warnings.push('Industry '+value+' has only a broad class match.')
     }
     if (key === 'state' && !Object.hasOwn(states,value)) {
       const suggestion = alternatives[value]
@@ -46,12 +47,13 @@ function company(code, fail) {
 export function validateId(original) {
   const normalized = normalize(original)
   const errors = []
+  const warnings = []
   const fail = (field,message) => errors.push({field,message})
   let entityType = 'Unknown'
   let fields = {}
   if (normalized.length === formats.cinLength) {
     entityType = 'Company'
-    fields = company(normalized,fail)
+    fields = company(normalized,fail,warnings)
   } else if (formats.llpinLengths.includes(normalized.length)) {
     entityType = 'LLP'
     const prefix = normalized.slice(0,3)
@@ -63,7 +65,7 @@ export function validateId(original) {
   } else {
     fail('length','Expected 21 characters for CIN or 7–8 for LLPIN. Received '+normalized.length+'.')
   }
-  return { original, normalized, entityType, valid: errors.length === 0, fields, errors }
+  return { original, normalized, entityType, valid: errors.length === 0, fields, errors, warnings }
 }
 
 export function analyzeBatch(input) {

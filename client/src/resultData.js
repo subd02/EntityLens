@@ -38,6 +38,7 @@ export function exportRecord(row) {
     'Industry code': f.industry,
     'Industry descriptions': industryText(f),
     'Serial number': f.serial,
+    'Industry notes': row.warnings.join(' | '),
     'Error details': row.errors.map(err=>err.message).join(' | '),
     'Registration date': e?.registrationDate,
     'Registered office': e?.registeredOffice,

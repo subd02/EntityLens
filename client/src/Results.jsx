@@ -74,6 +74,7 @@ function ResultRow({row}) {
     }
   },[open])
   const {fields:f,entity:e} = row
+  const missing = row.entityType==='LLP'?'N/A':'—'
   return <>
     <tr ref={recordRow} className="result-row">
       <td><button className="expand" aria-expanded={open} onClick={()=>setOpen(!open)}>
@@ -82,9 +83,9 @@ function ResultRow({row}) {
       </button></td>
       <td><span className={'pill '+(row.valid?'valid':'invalid')}>{row.valid?'Valid':'Invalid'}</span></td>
       <td data-label="Entity">{row.entityType}</td><td data-label="Database">{row.verification}</td>
-      <td data-label="Listing">{f.listingStatus||'—'}</td><td data-label="State / UT">{f.stateName||f.state||'—'}</td>
-      <td data-label="Year">{f.year||'—'}</td><td data-label="Company type">{f.companyTypeName||f.companyType||'—'}</td>
-      <td data-label="Error details" className={row.valid?'no-errors':''}>{row.errors.length ? row.errors.map(err=><div key={err.field} className="invalid">{err.message}</div>):'—'}</td>
+      <td data-label="Listing">{f.listingStatus||missing}</td><td data-label="State / UT">{f.stateName||f.state||missing}</td>
+      <td data-label="Year">{f.year||missing}</td><td data-label="Company type">{f.companyTypeName||f.companyType||missing}</td>
+      <td data-label="Errors / notes" className={row.valid&&!row.warnings.length?'no-errors':''}>{row.errors.length ? row.errors.map(err=><div key={err.field} className="issue">{err.message}</div>):!row.warnings.length && '—'}{row.warnings.map(note=><div className="note" key={note}>{note}</div>)}</td>
     </tr>
     {open && <tr><td colSpan={9} className="expanded"><Details row={row}/></td></tr>}
   </>
@@ -119,7 +120,7 @@ export default function Results({batch}) {
     </div>
     <p role="status">Showing {visible.length} of {results.length} IDs</p>
     {visible.length ? <div className="table" ref={table} tabIndex={0} role="region" aria-label="ID results">
-      <table><thead><tr>{['ID / Registered name','Status','Entity','Database','Listing','State / UT','Year','Company type','Error details'].map(h=><th key={h}>{h}</th>)}</tr></thead>
+      <table><thead><tr>{['ID / Registered name','Status','Entity','Database','Listing','State / UT','Year','Company type','Errors / notes'].map(h=><th key={h}>{h}</th>)}</tr></thead>
         <tbody>{visible.map(row=><ResultRow key={row.normalized} row={row}/>)}</tbody>
       </table></div> :
       <div className="empty">No IDs match. <button onClick={()=>{setQuery('');setFilter('All')}}>Reset filters</button></div>}

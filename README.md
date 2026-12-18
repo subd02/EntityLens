@@ -29,7 +29,7 @@ npm start
 
 - `npm test` runs validation, reference, API, upload and export tests without a database.
 - `npm run build` bundles the client into `client/dist`.
-- `npm run smoke` needs a built client and seeded database. It starts a temporary local server, reads assets and the PDF, checks every sample against MongoDB, measures 20 warm requests of 100 unique IDs and checks that 101 IDs are rejected. It does not seed or write records.
+- `npm run smoke` needs a built client and seeded database. It starts a temporary local server, reads assets and the PDF, checks every sample against MongoDB, measures 20 warm requests of 500 unique IDs and checks that 501 IDs are rejected. It does not seed or write records.
 - `npm start` serves the built client and API together on [port 4000](http://127.0.0.1:4000/) by default. Stop the development API first or choose another PORT. Both modes bind to loopback. No public deployment is configured.
 
 For public hosting, use a private database connection, TLS at the hosting layer, appropriate request limits and monitoring. Keep request bodies out of logs. The app has no accounts or saved analysis history.
@@ -38,19 +38,19 @@ For public hosting, use a private database connection, TLS at the hosting layer,
 
 | Result | Meaning |
 | --- | --- |
-| Valid | The ID passes the project rules. A CIN requires an exact five-digit industry code in the included tables. |
+| Valid | The ID passes the project rules. A CIN requires five industry digits. Missing and approximate descriptions add notes. |
 | Invalid | At least one rule failed. An incomplete reference list can reject a genuine ID. |
 | Matched | The ID matches a stored public snapshot. |
 | Not Found | The format passed, but no local record matched. |
 | Skipped | The ID failed validation and was not looked up. |
 
-The starter dataset contains 14 companies and 5 LLPs. There is no live MCA lookup. Registry status and monetary amounts can change. Use the [MCA portal](https://www.mca.gov.in/) for current records. NIC descriptions reflect classification editions and can differ from a company's reported activity. An LLPIN alone does not encode a state, year or listing status.
+The starter dataset contains 15 companies and 5 LLPs. There is no live MCA lookup. Registry status and monetary amounts can change. Use the [MCA portal](https://www.mca.gov.in/) for current records. NIC descriptions reflect classification editions and can differ from a company's reported activity. An LLPIN alone does not encode a state, year or listing status.
 
 ## Input and downloads
 
 - Type one ID per row or paste a list separated by newlines, commas or tabs. Normalization trims whitespace, uppercases letters and standardizes LLPIN hyphens. The first original spelling is retained for export.
 - Upload a single ID column or label the columns CIN and LLPIN. A combined CIN / LLPIN header also works. Named CIN and LLPIN columns take priority over generic ID columns. Only the first Excel worksheet is read. Try the [CSV](client/test/fixtures/ids.csv) or [Excel](client/test/fixtures/ids.xlsx) sample.
-- Files are parsed in the browser. Only ID strings go to the analysis endpoint. Imports append without exceeding 100 unique IDs. A batch over the limit is rejected as a whole.
+- Files are parsed in the browser. Only ID strings go to the analysis endpoint. Imports append without exceeding 500 unique IDs. A batch over the limit is rejected as a whole.
 - Summary counts cover the entire deduplicated batch. Search and the selected filter determine the filtered export. Both export scopes include decoded details, error messages and available sources. Use Excel to preserve leading zeros in numeric-looking codes. CSV prefixes formula-like values with an apostrophe.
 
 ## HTTP API

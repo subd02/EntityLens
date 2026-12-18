@@ -32,7 +32,7 @@ try {
   const analyze = ids => fetch(base+'/api/analyze',{
     method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids})
   })
-  assert.equal(batchLimit,100)
+  assert.equal(batchLimit,500)
   assert.ok(examples.length)
   for (let i=0;i<examples.length;i+=batchLimit) {
     const chunk = examples.slice(i,i+batchLimit)
@@ -42,7 +42,7 @@ try {
   }
   console.log('Built page, assets, health, PDF and '+examples.length+' MongoDB matches verified.')
   const ids = examples.slice(0,70).map(r=>r.identifier)
-  for (let n=1;ids.length<90;n++) {
+  for (let n=1;ids.length<batchLimit-10;n++) {
     const candidate = 'ZZZ-'+String(n).padStart(4,'0')
     if (!ids.includes(candidate)) ids.push(candidate)
   }
@@ -56,15 +56,15 @@ try {
     if (n>0) times.push(performance.now()-start)
     assert.equal(response.status,200)
     assert.equal(result.duplicates,1)
-    assert.equal(result.summary.valid,90)
+    assert.equal(result.summary.valid,batchLimit-10)
     assert.equal(result.summary.skipped,10)
     assert.deepEqual(result.results.map(r=>r.normalized),ids)
   }
   const overflow = await analyze([...ids,'EXTRA'])
   assert.equal(overflow.status,400)
-  assert.match((await overflow.json()).error,/101/)
+  assert.match((await overflow.json()).error,/501/)
   times.sort((a,b)=>a-b)
-  console.log('100 unique IDs, 20 warm local HTTP requests, median '+((times[9]+times[10])/2).toFixed(1)+' ms, p95 '+times[18].toFixed(1)+' ms. 101 IDs rejected.')
+  console.log('500 unique IDs, 20 warm local HTTP requests, median '+((times[9]+times[10])/2).toFixed(1)+' ms, p95 '+times[18].toFixed(1)+' ms. 501 IDs rejected.')
 } finally {
   if (server?.listening) await new Promise(resolve=>server.close(resolve))
   await disconnectDatabase()

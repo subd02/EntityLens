@@ -81,3 +81,7 @@
   .expand{padding:0;gap:6px}
   .record{width:100%;padding:16px}
 }
+
+.issue,.note{padding:6px 8px;border-radius:6px;margin:3px 0;line-height:1.45}
+.issue{background:#fff0f2;color:#9d1637;font-weight:550;border-left:3px solid #cf3657}
+.note{background:#fff7e4;color:#79500a}

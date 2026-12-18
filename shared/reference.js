@@ -33,7 +33,7 @@ export function lookupState(code) {
 }
 
 export const formats = Object.freeze({
-  batchLimit: 100,
+  batchLimit: 500,
   cinLength: 21,
   llpinLengths: Object.freeze([7, 8]),
   llpinPattern: /^[A-Z]{3}-?[0-9]{4}$/,

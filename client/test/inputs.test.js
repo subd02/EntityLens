@@ -19,11 +19,11 @@ test('split pasted lists, keep invalid codes, reject ambiguous columns',()=>{
   assert.throws(()=>extractIds([['name','unrelated']]),/header/)
   assert.throws(()=>extractIds([['CIN']]),/No IDs/)
 })
-test('no partial imports beyond 100 unique entries',()=>{
-  const rows = Array.from({length:100},(_,i)=>({value:'AAA'+(1000+i)}))
-  assert.equal(mergeRows([...rows,{value:' aaa-1000 '}]).unique.length,100)
-  assert.throws(()=>mergeRows([...rows,{value:'AAA9999'}]),/101/)
-  assert.equal(rows.length,100)
+test('no partial imports beyond 500 unique entries',()=>{
+  const rows = Array.from({length:500},(_,i)=>({value:'AAA'+(1000+i)}))
+  assert.equal(mergeRows([...rows,{value:' aaa-1000 '}]).unique.length,500)
+  assert.throws(()=>mergeRows([...rows,{value:'AAA9999'}]),/501/)
+  assert.equal(rows.length,500)
 })
 
 test('a valid LLPIN starting with a header word is still data',()=>{

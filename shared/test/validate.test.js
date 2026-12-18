@@ -9,10 +9,13 @@ test('decodes a company while retaining leading zeros', () => {
   assert.equal(r.fields.serial,'000123')
   assert.equal(r.fields.industries.length,2)
 })
-test('rejects approximate and absent industry codes', () => {
-  for (const code of ['17110','99999','12X45']) {
-    assert.equal(validateId('U'+code+'MH2020PTC000123').errors[0].field,'industry')
+test('industry coverage and format are independent',()=>{
+  for (const id of ['L17110MH1973PLC019786','U99999MH2020PTC000123']) {
+    const r=validateId(id)
+    assert.equal(r.valid,true)
+    assert.equal(r.warnings.length,1)
   }
+  assert.equal(validateId('U12X45MH2020PTC000123').errors[0].field,'industry')
 })
 test('accepts every published exact industry code', () => {
   for (const table of Object.values(editions)) {
@@ -20,7 +23,7 @@ test('accepts every published exact industry code', () => {
   }
 })
 test('reports all six independent errors', () => {
-  assert.deepEqual(validateId('X99999ZZ1857XYZ000000').errors.map(e=>e.field),
+  assert.deepEqual(validateId('X99X99ZZ1857XYZ000000').errors.map(e=>e.field),
     ['listing','industry','state','year','companyType','serial'])
 })
 test('suggests a correction without rewriting the state', () => {
@@ -51,8 +54,8 @@ test('tab-separated spreadsheet pastes work through the API parser too', () => {
   assert.equal(duplicates,1)
 })
 test('limit is applied after deduplication and never truncates', () => {
-  const rows = Array.from({length:100},(_,i)=>'AAA'+String(i+1).padStart(4,'0'))
-  assert.equal(analyzeBatch([...rows,'aaa-0001']).results.length,100)
-  assert.throws(()=>analyzeBatch([...rows,'AAA0101']),/101/)
+  const rows = Array.from({length:500},(_,i)=>'AAA'+String(i+1).padStart(4,'0'))
+  assert.equal(analyzeBatch([...rows,'aaa-0001']).results.length,500)
+  assert.throws(()=>analyzeBatch([...rows,'AAA0501']),/501/)
   assert.throws(()=>analyzeBatch(' ,\n '),RangeError)
 })

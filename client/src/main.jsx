@@ -8,6 +8,7 @@ import './style.css'
 import Results from './Results.jsx'
 
 const examples = [
+  [Building2, 'Reliance Industries', 'L17110MH1973PLC019786'],
   [Building2, 'Infosys', 'L85110KA1981PLC013115'],
   [Building2, 'Swiggy', 'L74110KA2013PLC096530'],
   [Building2, 'Tata Motors', 'L29102MH2024PLC427506'],

@@ -32,7 +32,7 @@ label('CIN   /   21 characters',40,y,14,true)
 y+=28
 for (const [i,[part,desc]] of [
   ['U','Listing status. L means listed and U means unlisted.'],
-  ['72900','Industry. Use an exact five-digit entry from page 3 onward.'],
+  ['72900','Industry. Use five digits. Pages 3 onward list known descriptions.'],
   ['MH','State or union territory. See page 2.'],
   ['2020','Incorporation year. Use '+minYear+' through the current year.'],
   ['PTC','Company type. See page 2.'],
@@ -44,11 +44,11 @@ label('Use three letters, an optional hyphen and four digits from 0001 to 9999.'
 y+=66
 label('Sample inputs and expected results',40,y,14,true)
 y+=28
-for (const [i,id] of ['U72900MH2020PTC000123','L62099DL2019PLC000456','AAA-1234','AAA1234','AAA-0000','U72900TS2020PTC000123','L17110MH1973PLC016786'].entries()) {
+for (const [i,id] of ['U72900MH2020PTC000123','L62099DL2019PLC000456','AAA-1234','AAA1234','AAA-0000','U72900TS2020PTC000123','L17110MH1973PLC019786'].entries()) {
   const r=validateId(id)
   row(id,r.valid?'Valid'+(i===3?'   /   Duplicate of AAA-1234 when entered together':''):'Invalid   /   '+r.errors[0].message,32,40,515,i%2===0)
 }
-label('These examples test the format only. Unknown codes fail even if an entity exists outside this dataset. The industry tables use NIC 1998 and NIC 2008 from MoSPI with selected MSME corrections. Different editions may give different descriptions for the same code.',40,y+20,10)
+label('These examples test the format only. Missing or approximate industry descriptions produce notes, not validation errors. The industry tables use NIC 1998 and NIC 2008 from MoSPI with selected MSME corrections. Different editions may give different descriptions for the same code.',40,y+20,10)
 start('Accepted codes','Use only the codes below. Alternative spellings are rejected.')
 for (const [i,part] of [Object.entries(states).slice(0,19),Object.entries(states).slice(19)].entries()) {
   y=115
@@ -69,10 +69,10 @@ for (const code of codes) {
 for (const type of ['Company','LLP']) {
   const group = snapshots.filter(r => r.entityType === type).sort((a,b)=>a.name.localeCompare(b.name))
   group.forEach((record,i) => {
-    if (i%14 === 0) start(type+' records for testing','Select any registered name to open its public profile on ZaubaCorp.')
-    row(record.identifier,record.name,36,40,515,i%2===0)
-    pdf.link(208,y-36,347,36,record.sourceUrl)
-    if (i%14 === 13 || i === group.length-1) {
+    if (i%15 === 0) start(type+' records for testing','Select any registered name to open its public profile on ZaubaCorp.')
+    row(record.identifier,record.name,33,40,515,i%2===0)
+    pdf.link(208,y-33,347,33,record.sourceUrl)
+    if (i%15 === 14 || i === group.length-1) {
       label('Reading the results',40,y+27,14,true)
       label('Matched means the identifier appears in this local snapshot. Valid IDs outside this list can return Not Found. Invalid IDs skip lookup. A match does not confirm current MCA registration or status.',40,y+57,11)
     }

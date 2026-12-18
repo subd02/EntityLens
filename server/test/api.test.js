@@ -31,12 +31,12 @@ test('analysis returns ordered mixed results and summary', async t => {
   assert.equal(batch.results[3].entity.name,'INFOSYS LIMITED')
 })
 
-test('100 unique entries accepted, 101 rejected before lookup', async t => {
+test('500 unique entries accepted, 501 rejected before lookup', async t => {
   const find = t.mock.fn(async () => [])
   const {post} = await api(t, find)
-  const ids = Array.from({length:100},(_,i)=>'AAA'+String(i+1).padStart(4,'0'))
+  const ids = Array.from({length:500},(_,i)=>'AAA'+String(i+1).padStart(4,'0'))
   assert.equal((await post({ids:[...ids,'AAA-0001']})).status,200)
-  assert.equal((await post({ids:[...ids,'AAA0101']})).status,400)
+  assert.equal((await post({ids:[...ids,'AAA0501']})).status,400)
   assert.equal(find.mock.callCount(),1)
 })
 
@@ -61,7 +61,7 @@ test('provider errors return 503 without leaking details', async t => {
 test('reference metadata points to the full testing PDF', async t => {
   const {get} = await api(t)
   const ref = await (await get('reference')).json()
-  assert.equal(ref.batchLimit,100)
+  assert.equal(ref.batchLimit,500)
   assert.equal(ref.states.MH,'Maharashtra')
   assert.equal(ref.industryCount,2187)
   assert.equal(ref.datasetUrl,'/api/dataset')
