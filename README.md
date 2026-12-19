@@ -2,6 +2,8 @@
 
 A single-page CIN and LLPIN analyzer built with React, Express, MongoDB and JavaScript. Paste IDs or import CSV and XLSX files. Search the results, expand an entity, or export all or filtered rows.
 
+Live link- https://entitylens.onrender.com/
+
 ## Run locally
 
 Use Node.js 24, npm and a running MongoDB server. From the repository root run these commands in order.
